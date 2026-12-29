@@ -1,60 +1,62 @@
-# GPS de Madrid
+# Madrid GPS
 
-Navegador por consola que calcula rutas en coche entre dos direcciones de Madrid, con instrucciones paso a paso y mapa.
+**English** · [Español](README.es.md)
 
-![Comparación de rutas](docs/rutas.png)
+A command-line navigator that computes driving routes between two addresses in Madrid, with turn-by-turn directions and a map. The program's interface is in Spanish.
 
-📄 [Memoria del proyecto](docs/memoria.md)
+![Route comparison](docs/rutas.png)
 
-## Qué hace
+📄 [Project report](docs/report.md)
 
-- Tres criterios: ruta **más corta**, **más rápida** (a la velocidad máxima de cada vía) y **más ecológica** (menor consumo de carburante).
-- **Dijkstra implementado desde cero**, con la función de peso como parámetro.
-- Búsqueda de direcciones reales del callejero oficial, con sugerencias si hay una errata.
-- Instrucciones de giro calculadas a partir del rumbo de cada tramo.
+## Features
 
-El grafo tiene unos 31.000 cruces y 61.000 tramos, y el callejero unas 215.000 filas.
+- Three criteria: **shortest** route, **fastest** (at each road's speed limit) and **most eco-friendly** (lowest fuel consumption).
+- **Dijkstra implemented from scratch**, with the weight function passed as a parameter.
+- Search over the official street directory, with suggestions for misspelled names.
+- Turn instructions derived from the bearing of each segment.
 
-## Instalación
+The graph has about 31,000 intersections and 61,000 road segments, and the street directory about 215,000 rows.
 
-Requiere Python 3.11.
+## Installation
+
+Requires Python 3.11.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Descarga las *Direcciones postales vigentes con coordenadas geográficas* (CSV) de [datos.madrid.es](https://datos.madrid.es) y guárdalas como `data/direcciones.csv`. El grafo de calles (`data/madrid.graphml`) se descarga solo en la primera ejecución.
+Download the official geocoded postal addresses of Madrid (*Direcciones postales vigentes con coordenadas geográficas*, CSV) from [datos.madrid.es](https://datos.madrid.es) and save the file as `data/direcciones.csv`. The street graph (`data/madrid.graphml`) is downloaded automatically on the first run.
 
-## Uso
+## Usage
 
 ```bash
 python src/gps.py
 ```
 
-Las direcciones se escriben como `Calle de Alberto Aguilera, 23`. Deja el campo vacío para salir.
+Type addresses in the form `Calle de Alberto Aguilera, 23`. Leave the field empty to quit.
 
-## Estructura
+## Project structure
 
-| Fichero | Contenido |
+| File | Contents |
 |---|---|
-| `src/callejero.py` | Carga del callejero, búsqueda de direcciones y preparación del grafo |
-| `src/grafo_pesado.py` | Dijkstra y camino mínimo |
-| `src/gps.py` | Interfaz, instrucciones y representación |
-| `tests/test_dijkstra.py` | Comparación con NetworkX (`python tests/test_dijkstra.py`) |
+| `src/callejero.py` | Street directory loading, address search and graph preparation |
+| `src/grafo_pesado.py` | Dijkstra and shortest path |
+| `src/gps.py` | Interface, directions and plotting |
+| `tests/test_dijkstra.py` | Comparison against NetworkX (`python tests/test_dijkstra.py`) |
 
-## Modelo de consumo
+## Fuel consumption model
 
-Para `d` km a `v` km/h: `C = d · (0,452/v + 0,096 − 0,001·v + 7·10⁻⁶·v²)` litros.
+For `d` km at `v` km/h: `C = d · (0.452/v + 0.096 − 0.001·v + 7·10⁻⁶·v²)` litres.
 
-## Limitaciones
+## Limitations
 
-- No tiene en cuenta tráfico, semáforos ni restricciones de giro.
-- Origen y destino se aproximan al cruce más cercano.
+- Traffic, traffic lights and turn restrictions are not taken into account.
+- Origin and destination are snapped to the nearest intersection.
 
-## Autoría
+## Authorship
 
-Práctica de Matemática Discreta (iMAT, Comillas ICAI), realizada en pareja por **Antonio Díaz Ballesteros**, autor de la mayor parte del código, y Roi Aquerreta Malumbres.
+Discrete Mathematics coursework (B.Sc. in Mathematical Engineering and AI, Comillas ICAI), done in pairs by **Antonio Díaz Ballesteros**, author of most of the code, and Roi Aquerreta Malumbres.
 
-## Datos
+## Data
 
-Callejero: Ayuntamiento de Madrid (datos.madrid.es). Red viaria: © colaboradores de OpenStreetMap (licencia ODbL).
+Street directory: Madrid City Council (datos.madrid.es). Road network: © OpenStreetMap contributors (ODbL).

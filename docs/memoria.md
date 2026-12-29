@@ -1,5 +1,7 @@
 # GPS de Madrid: memoria del proyecto
 
+[English](report.md) · **Español**
+
 **Matemática Discreta · iMAT, Universidad Pontificia Comillas (ICAI) · Grupo GP04A**
 Antonio Díaz Ballesteros y Roi Aquerreta Malumbres
 
